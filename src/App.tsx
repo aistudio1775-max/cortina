@@ -5,6 +5,7 @@ import {
   TRANSLATIONS,
   type Lang,
   type Reservation,
+  type ZipperColor,
 } from './translations.ts';
 
 const UNIT_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20];
@@ -17,6 +18,7 @@ export default function App() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [units, setUnits] = useState(1);
+  const [color, setColor] = useState<ZipperColor>('BLACK');
   const [city, setCity] = useState('');
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -30,6 +32,7 @@ export default function App() {
   const {total, savings} = calculatePricing(units);
   const doubleMeters = units * 10;
   const painterMeters = units * 20;
+  const colorLabel = (c: ZipperColor = 'BLACK') => (c === 'RED' ? t.color_red : t.color_black);
 
   useEffect(() => {
     document.documentElement.lang = lang.toLowerCase();
@@ -150,6 +153,7 @@ export default function App() {
       email: email.trim(),
       phone: phone.trim(),
       units,
+      color,
       city: city.trim(),
       lang,
     };
@@ -203,6 +207,7 @@ export default function App() {
     setEmail('');
     setPhone('');
     setUnits(1);
+    setColor('BLACK');
     setCity('');
     setFormError('');
   };
@@ -587,6 +592,10 @@ export default function App() {
                         <th scope="row">{t.sp_use_k}</th>
                         <td>{t.sp_use_v}</td>
                       </tr>
+                      <tr>
+                        <th scope="row">{t.sp_color_k}</th>
+                        <td>{t.sp_color_v}</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
@@ -624,6 +633,39 @@ export default function App() {
               <aside id="package" className="package-card">
                 <h3>{t.pkg_title}</h3>
                 <p className="package-sub">{t.pkg_sub}</p>
+
+                <div className="kit-preview-wrap">
+                  <div className="kit-preview-frame">
+                    <img
+                      src={color === 'RED' ? '/images/kit-red.png' : '/images/kit-black.png'}
+                      alt={color === 'RED' ? t.alt_kit_red : t.alt_kit_black}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      onError={handleImageError}
+                    />
+                  </div>
+                  <div className="color-switch" role="group" aria-label={t.color_label}>
+                    <button
+                      type="button"
+                      className="color-btn"
+                      aria-pressed={color === 'BLACK'}
+                      onClick={() => setColor('BLACK')}
+                    >
+                      <span className="swatch swatch-black" aria-hidden="true" />
+                      {t.color_black}
+                    </button>
+                    <button
+                      type="button"
+                      className="color-btn"
+                      aria-pressed={color === 'RED'}
+                      onClick={() => setColor('RED')}
+                    >
+                      <span className="swatch swatch-red" aria-hidden="true" />
+                      {t.color_red}
+                    </button>
+                  </div>
+                </div>
+
                 <ul className="package-list">
                   <li className="package-item">
                     <span className="package-qty">1 ×</span>
@@ -777,6 +819,10 @@ export default function App() {
               <div className="bundle-summary" aria-live="polite">
                 <p className="bundle-summary-title">{t.wl_summary_title}</p>
                 <div className="bundle-row">
+                  <span>{t.color_label}</span>
+                  <span>{colorLabel(color)}</span>
+                </div>
+                <div className="bundle-row">
                   <span>{t.wl_sum_doors}</span>
                   <span className="ca-mono">{units}</span>
                 </div>
@@ -876,6 +922,30 @@ export default function App() {
                         </div>
                       </div>
 
+                      <div className="field-full">
+                        <label>{t.color_label}</label>
+                        <div className="color-switch" role="group" aria-label={t.color_label}>
+                          <button
+                            type="button"
+                            className="color-btn"
+                            aria-pressed={color === 'BLACK'}
+                            onClick={() => setColor('BLACK')}
+                          >
+                            <span className="swatch swatch-black" aria-hidden="true" />
+                            {t.color_black}
+                          </button>
+                          <button
+                            type="button"
+                            className="color-btn"
+                            aria-pressed={color === 'RED'}
+                            onClick={() => setColor('RED')}
+                          >
+                            <span className="swatch swatch-red" aria-hidden="true" />
+                            {t.color_red}
+                          </button>
+                        </div>
+                      </div>
+
                       <div>
                         <label htmlFor="wlCity">{t.f_city}</label>
                         <input
@@ -935,6 +1005,10 @@ export default function App() {
                         <div>
                           <div className="ticket-field-label">{t.f_units}</div>
                           <div className="ticket-field-value ca-mono">{ticket.units}</div>
+                        </div>
+                        <div>
+                          <div className="ticket-field-label">{t.color_label}</div>
+                          <div className="ticket-field-value">{colorLabel(ticket.color)}</div>
                         </div>
                         <div>
                           <div className="ticket-field-label">{t.tk_rolls_label}</div>

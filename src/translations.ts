@@ -1,4 +1,5 @@
 export type Lang = 'EN' | 'ES';
+export type ZipperColor = 'BLACK' | 'RED';
 
 export interface Reservation {
   id: string;
@@ -7,6 +8,7 @@ export interface Reservation {
   email: string;
   phone: string;
   units: number;
+  color?: ZipperColor;
   estimatedTotal?: number;
   city: string;
   lang: Lang;
@@ -116,6 +118,13 @@ export const TRANSLATIONS = {
     sp_inst_v: "Residue-free removal using included painter's tape or secure mounting with included double-sided tape",
     sp_use_k: 'Usage Scenarios',
     sp_use_v: 'Home remodeling, painting, and drywall work in kitchens, bathrooms, living rooms, and hallways',
+    sp_color_k: 'Zipper Colors',
+    sp_color_v: 'Available in Black or Red heavy-duty zipper',
+    color_label: 'Zipper color',
+    color_black: 'Black',
+    color_red: 'Red',
+    alt_kit_black: 'Folded transparent PVC dust barrier door kit with black zipper and both mounting tape rolls',
+    alt_kit_red: 'Folded transparent PVC dust barrier door kit with red zipper and both mounting tape rolls',
     dim_col_item: 'Component',
     dim_col_metric: 'Metric',
     dim_col_imperial: 'Imperial (Approx.)',
@@ -298,6 +307,13 @@ export const TRANSLATIONS = {
     sp_inst_v: 'Retirada sin residuos con cinta de pintor incluida o adhesión segura con cinta de doble cara',
     sp_use_k: 'Escenarios de uso',
     sp_use_v: 'Reformas del hogar, pintura y trabajos de paneles de yeso en cocinas, baños, salas de estar y pasillos',
+    sp_color_k: 'Colores de cremallera',
+    sp_color_v: 'Disponible con cremallera resistente en negro o rojo',
+    color_label: 'Color de cremallera',
+    color_black: 'Negro',
+    color_red: 'Rojo',
+    alt_kit_black: 'Kit plegado de puerta barrera antipolvo en PVC transparente con cremallera negra y ambos rollos de cinta',
+    alt_kit_red: 'Kit plegado de puerta barrera antipolvo en PVC transparente con cremallera roja y ambos rollos de cinta',
     dim_col_item: 'Componente',
     dim_col_metric: 'Sistema métrico',
     dim_col_imperial: 'Pulgadas / pies (aprox.)',

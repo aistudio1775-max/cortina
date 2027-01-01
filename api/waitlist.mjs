@@ -108,6 +108,8 @@ function validateReservation(body) {
   const city = sanitizeText(body?.city, 100);
   const langRaw = sanitizeText(body?.lang, 4).toUpperCase();
   const lang = langRaw === 'ES' ? 'ES' : 'EN';
+  const colorRaw = sanitizeText(body?.color, 10).toUpperCase();
+  const color = colorRaw === 'RED' || colorRaw === 'ROJO' ? 'RED' : 'BLACK';
   const unitsNum = Number(body?.units);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -139,6 +141,7 @@ function validateReservation(body) {
       email,
       phone,
       units: unitsNum,
+      color,
       estimatedTotal: pricing.total,
       city,
       lang,
@@ -178,7 +181,7 @@ export default async function handler(req, res) {
 
     // Always log to Vercel Runtime Logs for instant visibility
     console.log(
-      `🟢 [NUEVA RESERVA - CORTINA ANTIPOLVO] ID=${entry.id} | Idioma=${entry.lang} | Nombre=${entry.name} | Correo=${entry.email} | Teléfono=${entry.phone} | Unidades=${entry.units} | Total=${entry.estimatedTotal.toFixed(2)} € | Ciudad=${entry.city} | Fecha=${entry.createdAt}`
+      `🟢 [NUEVA RESERVA - CORTINA ANTIPOLVO] ID=${entry.id} | Idioma=${entry.lang} | Color=${entry.color === 'RED' ? 'Rojo' : 'Negro'} | Nombre=${entry.name} | Correo=${entry.email} | Teléfono=${entry.phone} | Unidades=${entry.units} | Total=${entry.estimatedTotal.toFixed(2)} € | Ciudad=${entry.city} | Fecha=${entry.createdAt}`
     );
 
     let storage = 'runtime-memory';

@@ -486,6 +486,7 @@
               <th>Correo</th>
               <th>Teléfono</th>
               <th>Unidades</th>
+              <th>Color</th>
               <th>Total est.</th>
               <th>Ciudad</th>
             </tr>
@@ -577,6 +578,10 @@
         return Math.round((packs3 * 44.99 + (rem === 2 ? 33.99 : rem === 1 ? 19.99 : 0)) * 100) / 100;
       }
 
+      function formatColor(color) {
+        return String(color || 'BLACK').toUpperCase() === 'RED' ? 'Rojo' : 'Negro';
+      }
+
       function formatEur(amount) {
         return new Intl.NumberFormat('es-ES', {
           minimumFractionDigits: 2,
@@ -626,6 +631,7 @@
           appendCell(tr, item.email || '—', 'mono');
           appendCell(tr, item.phone || '—', 'mono');
           appendCell(tr, String(item.units ?? 0), 'mono');
+          appendCell(tr, formatColor(item.color));
           appendCell(tr, formatEur(computeEstimatedTotal(item)), 'mono');
           appendCell(tr, item.city || '—');
           fragment.appendChild(tr);
@@ -692,7 +698,7 @@
         const rows = getFilteredReservations();
         if (rows.length === 0) return;
 
-        const headers = ['ID', 'Fecha', 'Idioma', 'Nombre', 'Correo', 'Teléfono', 'Unidades', 'Total (€)', 'Ciudad'];
+        const headers = ['ID', 'Fecha', 'Idioma', 'Nombre', 'Correo', 'Teléfono', 'Unidades', 'Color', 'Total (€)', 'Ciudad'];
         const lines = [
           headers.map(csvCell).join(','),
           ...rows.map((r) =>
@@ -704,6 +710,7 @@
               r.email || '',
               r.phone || '',
               r.units ?? 0,
+              formatColor(r.color),
               computeEstimatedTotal(r).toFixed(2).replace('.', ','),
               r.city || '',
             ]
